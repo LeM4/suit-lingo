@@ -1,0 +1,356 @@
+@import "tailwindcss" source("..");
+
+/* Latin + Vietnamese subsets only. Vietnamese is required: the phrasebook is full of stacked diacritics. */
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-vietnamese-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-500-normal.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-600-normal.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+  Tokens. One palette: navy suiting ink on cool chalk paper, with a single accent,
+  the yellow of Hoi An's old-town walls. The accent is only ever a fill behind ink text
+  (a highlighter), never text on paper, so contrast holds in both modes.
+*/
+:root {
+  --paper: #eef0ec;
+  --paper-2: #e3e6e1;
+  --surface: #f9faf7;
+  --ink: #141c2f;
+  --ink-soft: #4a5468;
+  --line: rgb(20 28 47 / 0.14);
+  --line-strong: rgb(20 28 47 / 0.32);
+  --accent: #f2b824;
+  --accent-ink: #141c2f;
+  /* Cloth swatches keep the same navy-on-pale thread colours in both modes. */
+  --swatch-ink: #18233f;
+  --swatch-ground: #dde2ea;
+  --shadow: 0 1px 2px rgb(20 28 47 / 0.04), 0 12px 32px -12px rgb(20 28 47 / 0.14);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper: #0e1424;
+  --paper-2: #131b2e;
+  --surface: #18213a;
+  --ink: #e9ecf3;
+  --ink-soft: #a2adc4;
+  --line: rgb(233 236 243 / 0.13);
+  --line-strong: rgb(233 236 243 / 0.34);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 16px 36px -14px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e1424;
+    --paper-2: #131b2e;
+    --surface: #18213a;
+    --ink: #e9ecf3;
+    --ink-soft: #a2adc4;
+    --line: rgb(233 236 243 / 0.13);
+    --line-strong: rgb(233 236 243 / 0.34);
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 16px 36px -14px rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Be Vietnam Pro", ui-sans-serif, sans-serif;
+
+  /* Shape rule: containers 14px, interactive controls full pill. */
+  --radius-card: 14px;
+
+  --shadow-card: var(--shadow);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Highlighter: every Vietnamese term on the page is ink on the accent. */
+.vn {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 5px;
+  padding: 0.08em 0.4em 0.12em;
+  font-weight: 500;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ---------- Sketches ---------- */
+/*
+  Sketch colours fall back to the page's ink-on-paper look. A wrapper can set --sk-fill,
+  --sk-stroke, --sk-tint, --sk-accent, --sk-button and --sk-lining to draw a suit in real colours.
+*/
+.sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--sk-stroke, var(--ink));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* Cropped detail views rely on this: anything outside the viewBox must not bleed over the text. */
+  overflow: hidden;
+}
+.sketch * {
+  vector-effect: non-scaling-stroke;
+}
+.sketch .f {
+  fill: var(--sk-fill, var(--surface));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sketch .f {
+    transition: fill 0.35s var(--ease-out-soft);
+  }
+}
+.sketch .t {
+  fill: var(--sk-tint, color-mix(in srgb, var(--ink) 11%, var(--surface)));
+}
+.sketch .hl {
+  fill: var(--sk-accent, var(--accent));
+}
+.sketch .b.f {
+  fill: var(--sk-button, var(--sk-fill, var(--surface)));
+}
+.sketch .lin {
+  fill: var(--sk-lining, var(--lin-fallback));
+}
+/* Silk facings: lapels, covered buttons, pocket jets and the trouser stripe. */
+.sketch .sat {
+  fill: var(--sk-facing, color-mix(in srgb, var(--ink) 80%, var(--surface)));
+}
+.sketch .sheen {
+  fill: var(--sk-sheen, rgb(255 255 255 / 0.22));
+  stroke: none;
+}
+/* What is worn with the suit. Each piece carries its own line colour, so it stays readable on any cloth. */
+.sketch .sh {
+  fill: var(--sk-tint, color-mix(in srgb, var(--ink) 11%, var(--surface)));
+  stroke: var(--sk-tint-stroke, currentColor);
+}
+.sketch .shl {
+  stroke: var(--sk-tint-stroke, currentColor);
+  stroke-width: 1px;
+  opacity: 0.55;
+}
+/* The inside of an open collar sits in shadow. */
+.sketch .shade {
+  fill: rgb(20 24 34 / 0.13);
+  stroke: none;
+}
+.sketch .tie {
+  fill: var(--sk-tie, var(--ink));
+  stroke: var(--sk-tie-stroke, currentColor);
+}
+.sketch .stud {
+  fill: var(--sk-tie, var(--ink));
+  stroke: none;
+}
+.sketch .sq {
+  fill: var(--sk-square, var(--surface));
+  stroke: var(--sk-square-stroke, currentColor);
+}
+.sketch .shoe {
+  fill: var(--sk-shoe, var(--sk-fill, var(--surface)));
+  stroke: var(--sk-shoe-stroke, currentColor);
+}
+.sketch .sole {
+  fill: var(--sk-sole, currentColor);
+  stroke: var(--sk-sole, currentColor);
+}
+.sketch .ink {
+  fill: currentColor;
+}
+.sketch .thin {
+  stroke-width: 1px;
+}
+.sketch .dash {
+  stroke-width: 1px;
+  stroke-dasharray: 4 4;
+}
+.sketch .guide {
+  stroke-width: 1px;
+  stroke-dasharray: 2 5;
+  opacity: 0.7;
+}
+.sketch .piping {
+  stroke-width: 3.5px;
+}
+.sketch .mark {
+  stroke: var(--sk-accent, var(--accent));
+  stroke-width: 2.5px;
+}
+.sketch text {
+  fill: currentColor;
+  stroke: none;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Scroll reveal. Content stays visible without JS or with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 0.9s var(--ease-out-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.7s var(--ease-out-soft),
+      transform 0.7s var(--ease-out-soft);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Print: only the order card, in ink on white ---------- */
+@page {
+  margin: 12mm;
+}
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    --paper: #ffffff;
+    --paper-2: #ffffff;
+    --surface: #ffffff;
+    --ink: #111111;
+    --ink-soft: #444444;
+    --line: rgb(0 0 0 / 0.25);
+    --line-strong: rgb(0 0 0 / 0.5);
+    --shadow: none;
+  }
+  [data-noprint] {
+    display: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .vn {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
